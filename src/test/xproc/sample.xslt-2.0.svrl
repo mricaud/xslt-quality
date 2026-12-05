@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svrl:schematron-output xmlns:sqf="http://www.schematron-quickfix.com/validator/process" xmlns:svrl="http://purl.oclc.org/dsdl/svrl" xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xslq="https://github.com/mricaud/xsl-quality" phase="#ALL" title="XSLT Quality Schematron">
+	<svrl:ns-prefix-in-attribute-values prefix="xsl" uri="http://www.w3.org/1999/XSL/Transform"/>
+	<svrl:ns-prefix-in-attribute-values prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
+	<svrl:ns-prefix-in-attribute-values prefix="xd" uri="http://www.oxygenxml.com/ns/doc/xsl"/>
+	<svrl:ns-prefix-in-attribute-values prefix="xslq" uri="https://github.com/mricaud/xsl-quality"/>
+	<svrl:ns-prefix-in-attribute-values prefix="sqf" uri="http://www.schematron-quickfix.com/validator/process"/>
+	<svrl:active-pattern id="xslqual_mukulgandhi"/>
+	<svrl:active-pattern id="xslt-quality_common"/>
+	<svrl:active-pattern id="xslt-quality_documentation"/>
+	<svrl:active-pattern id="xslt-quality_namespaces"/>
+	<svrl:active-pattern id="xslt-quality_typing"/>
+	<svrl:active-pattern id="xslt-quality_writing"/>
+	<svrl:active-pattern id="xslt-quality_xslt-3.0"/>
+	<svrl:active-pattern id="xslt-quality_debug"/>
+	<svrl:fired-rule context="/" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_stylesheet" context="xsl:stylesheet | xsl:transform" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-RedundantNamespaceDeclarations" role="warning" test="if(not(xslq:is-active(., 'xslqual-RedundantNamespaceDeclarations'))) then (false()) else(exists($unused-prefixes))" ruleId="xslqual_stylesheet" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]">
+		<svrl:text>
+			[xslqual-RedundantNamespaceDeclarations]
+			1 namespace
+			prefixis
+			declared but are used nowhere: unused|| Context: xsl:stylesheet
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="/xsl:stylesheet" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_documentation-stylesheet" test="if(not(xslq:is-active(., 'xslt-quality_documentation-stylesheet'))) then (true()) else(xd:doc[@scope = 'stylesheet'])" patternId="xslt-quality_documentation" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]">
+		<svrl:text>
+			[xslt-quality_documentation-stylesheet]
+			Please add a documentation block for the whole stylesheet : &lt;xd:doc scope="stylesheet"&gt;
+			|| Context: xsl:stylesheet
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-template" context="xsl:template" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_variable" context="xsl:*/xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-UnusedVariable" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedVariable'))) then (false()) else(not($xslt-quality_xslt-is-a-library) and not(xslq:var-or-param-is-referenced-within-its-scope(.)))" ruleId="xslqual_variable" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[1]">
+		<svrl:text>
+			[xslqual-UnusedVariable]
+			Variable $foo is unused within its scope
+			|| Context: xsl:variable
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_variable" context="xsl:*/xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-SettingValueOfVariableIncorrectly" test="if(not(xslq:is-active(., 'xslqual-SettingValueOfVariableIncorrectly'))) then (false()) else((count(*) = 1) and (count(xsl:value-of | xsl:sequence) = 1) and (normalize-space(string-join(text(), '')) = ''))" ruleId="xslqual_variable" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[2]">
+		<svrl:text>
+			[xslqual-SettingValueOfVariableIncorrectly]
+			Assign value to a variable using the 'select' syntax if assigning a value with xsl:value-of (or xsl:sequence)
+			|| Context: xsl:variable
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_use-select-attribute-when-possible" test="if(not(xslq:is-active(., 'xslt-quality_use-select-attribute-when-possible'))) then (false()) else(not(@select) and (count(* | text()[normalize-space(.)]) = 1) and (count(xsl:value-of | xsl:sequence | text()[normalize-space(.)]) = 1))" patternId="xslt-quality_writing" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[2]">
+		<svrl:text>
+			[xslt-quality_use-select-attribute-when-possible]
+			Use @select to assign a value to xsl:variable|| Context: xsl:variable
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_instructions" context="xsl:for-each | xsl:if | xsl:when | xsl:otherwise" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:for-each" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_avoid-for-each" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_avoid-for-each'))) then (false()) else(ancestor::xsl:template        and not(starts-with(@select, '$'))       and not(starts-with(@select, 'tokenize('))       and not(starts-with(@select, 'distinct-values('))       and not(starts-with(@select, 'string-to-codepoints('))       and not(matches(@select, '\d')))" patternId="xslt-quality_common" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[1]/Q{http://www.w3.org/1999/XSL/Transform}for-each[1]">
+		<svrl:text>
+			[xslt-quality_avoid-for-each]
+			Should you use xsl:apply-template instead of xsl:for-each
+			|| Context: xsl:for-each
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-UsingNameOrLocalNameFunction" role="info" test="if(not(xslq:is-active(., 'xslqual-UsingNameOrLocalNameFunction'))) then (false()) else(contains(., 'name(') or contains(., 'local-name('))" ruleId="xslqual-attributes" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[1]/Q{http://www.w3.org/1999/XSL/Transform}for-each[1]/Q{http://www.w3.org/1999/XSL/Transform}message[1]/Q{http://www.w3.org/1999/XSL/Transform}value-of[1]/@select">
+		<svrl:text>
+			[xslqual-UsingNameOrLocalNameFunction]
+			Using name() function when local-name() could be appropriate (and vice-versa)
+			|| Context: xsl:value-of/@select
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_instructions" context="xsl:for-each | xsl:if | xsl:when | xsl:otherwise" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:for-each" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_instructions" context="xsl:for-each | xsl:if | xsl:when | xsl:otherwise" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:for-each" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_global-variable-parameter" context="/xsl:*/xsl:param | /xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslqual-UnusedGlobalVariableOrParameter" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedGlobalVariableOrParameter'))) then (true()) else(xslq:var-or-param-is-referenced-within-its-scope(., $xslq:self.resolved))" ruleId="xslqual_global-variable-parameter" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[1]">
+		<svrl:text>
+			[xslqual-UnusedGlobalVariableOrParameter]
+			Global variable $var1 is unused by the file or its inclusions. || Context: xsl:variable
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_typing-with-as-attribute" test="if(not(xslq:is-active(., 'xslt-quality_typing-with-as-attribute'))) then (false()) else($xslt.version = ('2.0', '3.0') and not(@as))" patternId="xslt-quality_typing" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[1]">
+		<svrl:text>
+			[xslt-quality_typing-with-as-attribute]
+			xsl:variable is not typed
+			|| Context: xsl:variable
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_use-select-attribute-when-possible" test="if(not(xslq:is-active(., 'xslt-quality_use-select-attribute-when-possible'))) then (false()) else(not(@select) and (count(* | text()[normalize-space(.)]) = 1) and (count(xsl:value-of | xsl:sequence | text()[normalize-space(.)]) = 1))" patternId="xslt-quality_writing" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[1]">
+		<svrl:text>
+			[xslt-quality_use-select-attribute-when-possible]
+			Use @select to assign a value to xsl:variable|| Context: xsl:variable
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_name" context="xsl:template/@name | /*/xsl:variable/@name | /*/xsl:param/@name" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_ns-global-statements-need-prefix" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_ns-global-statements-need-prefix'))) then (true()) else(every $name in tokenize(., '\s+') satisfies matches($name, concat('^', $xslq:NCNAME.reg, ':')))" ruleId="xslt-quality_namespaces_name" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[1]/@name">
+		<svrl:text>
+			[xslt-quality_ns-global-statements-need-prefix]
+			variablename="var1" should be namespaces prefixed, so they don't generate conflict with imported XSLT (or when this xslt is imported)
+			|| Context: xsl:variable/@name
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_global-variable-parameter" context="/xsl:*/xsl:param | /xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslqual-UnusedGlobalVariableOrParameter" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedGlobalVariableOrParameter'))) then (true()) else(xslq:var-or-param-is-referenced-within-its-scope(., $xslq:self.resolved))" ruleId="xslqual_global-variable-parameter" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[2]">
+		<svrl:text>
+			[xslqual-UnusedGlobalVariableOrParameter]
+			Global variable $var2 is unused by the file or its inclusions. || Context: xsl:variable
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_use-select-attribute-when-possible" test="if(not(xslq:is-active(., 'xslt-quality_use-select-attribute-when-possible'))) then (false()) else(not(@select) and (count(* | text()[normalize-space(.)]) = 1) and (count(xsl:value-of | xsl:sequence | text()[normalize-space(.)]) = 1))" patternId="xslt-quality_writing" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[2]">
+		<svrl:text>
+			[xslt-quality_use-select-attribute-when-possible]
+			Use @select to assign a value to xsl:variable|| Context: xsl:variable
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_name" context="xsl:template/@name | /*/xsl:variable/@name | /*/xsl:param/@name" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_ns-global-statements-need-prefix" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_ns-global-statements-need-prefix'))) then (true()) else(every $name in tokenize(., '\s+') satisfies matches($name, concat('^', $xslq:NCNAME.reg, ':')))" ruleId="xslt-quality_namespaces_name" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[2]/@name">
+		<svrl:text>
+			[xslt-quality_ns-global-statements-need-prefix]
+			variablename="var2" should be namespaces prefixed, so they don't generate conflict with imported XSLT (or when this xslt is imported)
+			|| Context: xsl:variable/@name
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_global-variable-parameter" context="/xsl:*/xsl:param | /xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslqual-UnusedGlobalVariableOrParameter" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedGlobalVariableOrParameter'))) then (true()) else(xslq:var-or-param-is-referenced-within-its-scope(., $xslq:self.resolved))" ruleId="xslqual_global-variable-parameter" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[3]">
+		<svrl:text>
+			[xslqual-UnusedGlobalVariableOrParameter]
+			Global variable $var3 is unused by the file or its inclusions. || Context: xsl:variable
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_name" context="xsl:template/@name | /*/xsl:variable/@name | /*/xsl:param/@name" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_ns-global-statements-need-prefix" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_ns-global-statements-need-prefix'))) then (true()) else(every $name in tokenize(., '\s+') satisfies matches($name, concat('^', $xslq:NCNAME.reg, ':')))" ruleId="xslt-quality_namespaces_name" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}variable[3]/@name">
+		<svrl:text>
+			[xslt-quality_ns-global-statements-need-prefix]
+			variablename="var3" should be namespaces prefixed, so they don't generate conflict with imported XSLT (or when this xslt is imported)
+			|| Context: xsl:variable/@name
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_global-variable-parameter" context="/xsl:*/xsl:param | /xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_name" context="xsl:template/@name | /*/xsl:variable/@name | /*/xsl:param/@name" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_global-variable-parameter" context="/xsl:*/xsl:param | /xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslqual-UnusedGlobalVariableOrParameter" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedGlobalVariableOrParameter'))) then (true()) else(xslq:var-or-param-is-referenced-within-its-scope(., $xslq:self.resolved))" ruleId="xslqual_global-variable-parameter" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}param[1]">
+		<svrl:text>
+			[xslqual-UnusedGlobalVariableOrParameter]
+			Global param $param4 is unused by the file or its inclusions. || Context: xsl:param
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_typing-with-as-attribute" test="if(not(xslq:is-active(., 'xslt-quality_typing-with-as-attribute'))) then (false()) else($xslt.version = ('2.0', '3.0') and not(@as))" patternId="xslt-quality_typing" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}param[1]">
+		<svrl:text>
+			[xslt-quality_typing-with-as-attribute]
+			xsl:param is not typed
+			|| Context: xsl:param
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_use-select-attribute-when-possible" test="if(not(xslq:is-active(., 'xslt-quality_use-select-attribute-when-possible'))) then (false()) else(not(@select) and (count(* | text()[normalize-space(.)]) = 1) and (count(xsl:value-of | xsl:sequence | text()[normalize-space(.)]) = 1))" patternId="xslt-quality_writing" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}param[1]">
+		<svrl:text>
+			[xslt-quality_use-select-attribute-when-possible]
+			Use @select to assign a value to xsl:param|| Context: xsl:param
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_name" context="xsl:template/@name | /*/xsl:variable/@name | /*/xsl:param/@name" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_ns-global-statements-need-prefix" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_ns-global-statements-need-prefix'))) then (true()) else(every $name in tokenize(., '\s+') satisfies matches($name, concat('^', $xslq:NCNAME.reg, ':')))" ruleId="xslt-quality_namespaces_name" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}param[1]/@name">
+		<svrl:text>
+			[xslt-quality_ns-global-statements-need-prefix]
+			paramname="param4" should be namespaces prefixed, so they don't generate conflict with imported XSLT (or when this xslt is imported)
+			|| Context: xsl:param/@name
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-template" context="xsl:template" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_variable" context="xsl:*/xsl:*/xsl:variable" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-apply-templates" context="xsl:apply-templates" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:attribute | xsl:namespace | xsl:variable | xsl:param | xsl:with-param" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-template" context="xsl:template" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-UnusedNamedTemplate" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedNamedTemplate'))) then (false()) else(not($xslt-quality_xslt-is-a-library)        and (@name and not(@match))        and (if(@name) then ( not(xslq:expand-prefix(@name, .) = 'Q{http://www.w3.org/1999/XSL/Transform}initial-template') ) else(true()))       and not($xslq:self.resolved//xsl:call-template/@name = @name))" ruleId="xslqual-template" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[3]">
+		<svrl:text>
+			[xslqual-UnusedNamedTemplate]
+			Named template "main" is unused in the stylesheet
+			|| Context: xsl:template
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_name" context="xsl:template/@name | /*/xsl:variable/@name | /*/xsl:param/@name" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_ns-global-statements-need-prefix" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_ns-global-statements-need-prefix'))) then (true()) else(every $name in tokenize(., '\s+') satisfies matches($name, concat('^', $xslq:NCNAME.reg, ':')))" ruleId="xslt-quality_namespaces_name" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[3]/@name">
+		<svrl:text>
+			[xslt-quality_ns-global-statements-need-prefix]
+			templatename="main" should be namespaces prefixed, so they don't generate conflict with imported XSLT (or when this xslt is imported)
+			|| Context: xsl:template/@name
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual_instructions" context="xsl:for-each | xsl:if | xsl:when | xsl:otherwise" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:for-each" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_avoid-for-each" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_avoid-for-each'))) then (false()) else(ancestor::xsl:template        and not(starts-with(@select, '$'))       and not(starts-with(@select, 'tokenize('))       and not(starts-with(@select, 'distinct-values('))       and not(starts-with(@select, 'string-to-codepoints('))       and not(matches(@select, '\d')))" patternId="xslt-quality_common" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[3]/Q{http://www.w3.org/1999/XSL/Transform}for-each[1]">
+		<svrl:text>
+			[xslt-quality_avoid-for-each]
+			Should you use xsl:apply-template instead of xsl:for-each
+			|| Context: xsl:for-each
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-DontUseDoubleSlashOperatorNearRoot" role="warning" test="if(not(xslq:is-active(., 'xslqual-DontUseDoubleSlashOperatorNearRoot'))) then (false()) else(local-name(.)= ('match', 'select') and (not(matches(., '^''.*''$')))       and starts-with(., '//'))" ruleId="xslqual-attributes" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[3]/Q{http://www.w3.org/1999/XSL/Transform}for-each[1]/@select">
+		<svrl:text>
+			[xslqual-DontUseDoubleSlashOperatorNearRoot]
+			Avoid using the operator // near the root of a large tree
+			|| Context: xsl:for-each/@select
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslt-quality_ns-do-not-use-wildcard-prefix" test="if(not(xslq:is-active(., 'xslt-quality_ns-do-not-use-wildcard-prefix'))) then (false()) else(contains(., '*:'))" ruleId="xslt-quality_namespaces_xpath" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[3]/Q{http://www.w3.org/1999/XSL/Transform}for-each[1]/@select">
+		<svrl:text>
+			[xslt-quality_ns-do-not-use-wildcard-prefix]
+			Use a namespace prefix instead of *:
+			|| Context: xsl:for-each/@select
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-template" context="xsl:template" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_mode" context="xsl:template/@mode" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:failed-assert id="xslt-quality_ns-mode-statements-need-prefix" role="warning" test="if(not(xslq:is-active(., 'xslt-quality_ns-mode-statements-need-prefix'))) then (true()) else(every $name in tokenize(., '\s+') satisfies matches($name, concat('^', $xslq:NCNAME.reg, ':')))" ruleId="xslt-quality_namespaces_mode" patternId="xslt-quality_namespaces" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}template[4]/@mode">
+		<svrl:text>
+			[xslt-quality_ns-mode-statements-need-prefix]
+			template @mode value "test" should be namespaces prefixed, so they don't generate conflict with imported XSLT (or when this xslt is imported)
+			|| Context: xsl:template/@mode
+		</svrl:text>
+	</svrl:failed-assert>
+	<svrl:fired-rule id="xslqual-functions" context="xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:successful-report id="xslqual-UnusedFunction" role="warning" test="if(not(xslq:is-active(., 'xslqual-UnusedFunction'))) then (false()) else(not($xslt-quality_xslt-is-a-library) and not(xslq:function-is-called-within-its-scope(., $xslq:self.resolved)))" ruleId="xslqual-functions" patternId="xslqual_mukulgandhi" xml:lang="en" location="/Q{http://www.w3.org/1999/XSL/Transform}stylesheet[1]/Q{http://www.w3.org/1999/XSL/Transform}function[1]">
+		<svrl:text>
+			[xslqual-UnusedFunction]
+			Function local:makeLink is unused in the stylesheet
+			|| Context: xsl:function
+		</svrl:text>
+	</svrl:successful-report>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-functions" context="xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:variable | xsl:param  | xsl:with-param | xsl:function" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual_instructions" context="xsl:for-each | xsl:if | xsl:when | xsl:otherwise" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:for-each" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslqual-attributes" context="@*" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule context="xsl:template/@match | xsl:*/@select | xsl:*/@test" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+	<svrl:fired-rule id="xslt-quality_namespaces_xpath" context="@match | @select" document="file:/d:/Development/Personal/SchematronTools/xslt-quality/src/test/sample.xslt-2.0.xsl"/>
+</svrl:schematron-output>
